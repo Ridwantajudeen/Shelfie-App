@@ -1,0 +1,105 @@
+to setup a native project:  npx create-expo-app@latest --template blank ./
+to preview our project: npx expo start then scan the QR code
+
+-----------------------------------------
+i'm about to delete app.js and index.js
+I created an App folder
+I created index.js file in the app folder which is what is going to be Homepage that is rendered when we launch the app
+use rnsef + tab to create snippet
+to add routing to the app folder/index.jsx. i installed npx expo install expo-router react-native-safe-area-context react-native-screens expo-linking expo-constants expo-status-bar
+
+i added scheme to my app.json for it to be easier to link to external sources
+change "main": "index.js", to "main": "expo-router/entry",
+
+now its working
+ We are going to be using appwrite for backend
+
+ remember,any native component like View, Text and StyleSheet we want to use has to be imported from react like this import { StyleSheet, Text, View } from 'react-native'
+
+ <view></view> is like <div></div>
+ to move from one page to another, we are using import { Link } from 'expo-router'
+
+adding -layout to our project makes it default homepage layout, so adding slot
+ will render all other pages inside the layout and when we move from one page to another the design or pages
+  on _layout the same on the pages all throughout the app
+
+  
+
+  
+________________________________________________  Dark ot light theme
+
+//adding stack does the same thing as slot but also adds a back button on the top left corner of the screen to go back to the previous screen
+  i created a constant folder where i will be adding my constants. I added Colors file where i specified which color should be for each themes
+
+  to change the theme of other pages to either dark or light. copy the import {Colors}  from "../constants/Colors"
+and const colorScheme = useColorScheme();
+    const theme = Colors[colorScheme] ?? Colors.light and use it the way we did in about page
+
+to make sure that the status like time and and network on our app contrasts according to our theme. we'll wrap our layout in <>our layout</>
+the add <StatusBar value = "auto" />
+
+above is hard and can make our code messy. to make it easier:
+Create components/ThemedView.jsx and change view in our code whenever we need to ThemedView. import it first
+
+-------------------------------------------------
+spacer, we can customeize the kind of space we want. with Spacer.jsxand apply it between view or text like we did in index.jsx <Spacer/>
+we can override it like this <Spacer height={10} />
+
+________________________________________________
+Auth
+When we create a folder for files, we are changing it route but we can do better by giving it parentensis () and with that, it will be grouped but not given a different routee
+eg (auth) folder
+ <Pressable style={({pressed}) => [styles.btn, pressed && styles.pressed]}>
+
+      </Pressable>
+
+     Above is a button, the pattern of style shows that we can style it in different ways. normal style and when its pressed. 
+
+     ________________________________________________
+
+lets create a dashboard that can only be visible to users when they log in
+
+the the layout of our dashboard layout, we are using Tables instead of stack so we can have tabs button below
+
+if we dont always want to be justifying content our page all the time, we have to use safe area view like i did in ThemedView component
+Then wherever we want to use safe area view we'll just say safe and pass true to it
+
+when we are using keyboard, it doesnt go back when we are done unless we press return, check login and register to see how i used TouchableWithoutFeedback and i also added keyboard.dismiss
+
+i used 
+
+
+
+const [loading, setLoading] = useState(true); tells our app “don’t render stuff yet we’re still figuring out who the user is.” 
+
+________________________________________________
+We want to do it so that only logged in users can see our dashboard
+1. we'll create an auth folder 
+2. in the folder, we'll create userOnly.jsx
+
+then we can wrap the layout of the page we want to protect with <UseOnly></UseOnly>
+
+____ Lets do the opposite for users that are not logged it and show the something only users not logged in can see, for example login and register page 
+we'll call it GUEST only
+ 
+ ________________________________________________
+ let's create a loading page
+
+ we'll create ThemedLoader.jsx in our component
+
+
+________________________________________________
+WE WANT TO CREATE A DYNAMIC ROUTE
+We'll create a books folder inside dashboard and add [id].jsx file the curly bracket signifies that its dynamic
+in the dashboard/books.jsx, we'll add something to the pressable, check it out
+
+we want to use the id of the book from the route. 
+
+the tabs of [id] is showing below in our dashboard. we need it to disappear
+go to the _layout of the dashboard and add its Tab.screen. in the options, give href a null
+ <Tabs.Screen 
+          name="books/[id]" 
+          options={{href: null}}/>
+         </Tabs>
+
+
